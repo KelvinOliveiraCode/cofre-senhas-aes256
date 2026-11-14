@@ -16,9 +16,9 @@ Laboratório educacional funcional e testado (20 testes).
 
 - **Cofre** (`cofre.py`): `CofreSenhas` com `derivar_chave` (PBKDF2-HMAC-SHA256, 256 bits), cifra/decifra AES-256-GCM (nonce de 12 bytes, tag embutida), entradas `Senha`.
 - **Erros** (`CofreError`): senha mestra errada/corrompido falham na verificação da tag GCM.
-- **GUI** (`gui.py`): `CofreGUI(tk.Tk)` — interface Tkinter para abrir/adicionar/listar.
-- **CLI**: `cofre-senhas` (`__main__.py`).
-- **Padrão**: `CAMINHO_PADRAO` do arquivo do cofre configurável.
+- **GUI** (`gui.py`): `CofreGUI(tk.Tk)`, interface Tkinter para abrir/adicionar/listar.
+- CLI: `cofre-senhas` (`__main__.py`).
+- Padrão: `CAMINHO_PADRAO` do arquivo do cofre configurável.
 
 ## Arquitetura
 
@@ -42,7 +42,7 @@ flowchart LR
 
 ## Estrutura do repositório
 
-```
+```text
 cofre-senhas-aes256/
 ├── pyproject.toml · BRIEF.md
 ├── src/cofre_senhas_aes256/
@@ -76,9 +76,9 @@ PYTHONPATH=src python -m pytest tests/
 
 ## Decisões técnicas e trade-offs
 
-- **PBKDF2 com 480.000 iterações**: parâmetro conservador e padrão do OWASP para senhas mestras; Argon2id seria mais resistente a GPU, mas não está na stdlib do cryptography nesse formato.
-- **AES-256-GCM**: confidencialidade + integridade (tag) numa primitiva só; qualquer adulteração do arquivo falha a decifra.
-- **Formato único `salt||nonce||ciphertext+tag`**: simples e autodescritivo.
+- PBKDF2 com 480.000 iterações: parâmetro conservador e padrão do OWASP para senhas mestras; Argon2id seria mais resistente a GPU, mas não está na stdlib do cryptography nesse formato.
+- AES-256-GCM: confidencialidade + integridade (tag) numa primitiva só; qualquer adulteração do arquivo falha a decifra.
+- Formato único `salt||nonce||ciphertext+tag`: simples e autodescritivo.
 
 ## Limitações conhecidas e roadmap
 
@@ -92,4 +92,4 @@ Projeto individual de Kelvin Oliveira, construído com agentes de IA orquestrado
 
 ## Licença e autor
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira. Autor: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira. Autor: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)
